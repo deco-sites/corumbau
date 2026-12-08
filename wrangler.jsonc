@@ -1,0 +1,28 @@
+{
+  // Cloudflare Worker for this deco site. Build: dist/worker (see
+  // @deco/deco/scripts/workerd). Secrets: `npx wrangler secret put NAME`.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "corumbau",
+  "main": "dist/worker/server/index.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Already bundled by `deno bundle`; wrangler only uploads.
+  "no_bundle": true,
+  "base_dir": "dist/worker/server",
+  "find_additional_modules": true,
+  "rules": [{ "type": "ESModule", "globs": ["**/*.js"] }],
+  "assets": { "directory": "dist/worker/assets", "binding": "ASSETS" },
+  // No *.workers.dev / preview URLs: they bypass the zone WAF that blocks
+  // /.decofile and /deco/meta on the site's real hostnames.
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // Fast deploy: content from KV, no rebuild on a publish (see
+  // runtime/workerd/README.md in deco). The control-plane builder replaces
+  // this id with the site's own namespace; locally, wrangler dev simulates it.
+  "kv_namespaces": [{ "binding": "DECO_KV", "id": "deco-kv-local" }],
+  "vars": {
+    "DECO_SITE_NAME": "corumbau",
+    "DECO_FAST_DEPLOY": "1"
+  }
+}

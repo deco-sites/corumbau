@@ -25,6 +25,7 @@ import * as $$$$$$16 from "./sections/Map.tsx";
 import * as $$$$$$17 from "./sections/Testimonials.tsx";
 import * as $$$$$$18 from "./sections/TextBlock.tsx";
 import * as $$$$$$19 from "./sections/Theme/Theme.tsx";
+import * as $$$$$$20 from "./sections/Cache/PageCache.tsx";
 
 const manifest = {
   "sections": {
@@ -48,6 +49,7 @@ const manifest = {
     "site/sections/Testimonials.tsx": $$$$$$17,
     "site/sections/TextBlock.tsx": $$$$$$18,
     "site/sections/Theme/Theme.tsx": $$$$$$19,
+    "site/sections/Cache/PageCache.tsx": $$$$$$20,
   },
   "apps": {
     "site/apps/deco/resend.ts": $$$$$$$$$$$0,
