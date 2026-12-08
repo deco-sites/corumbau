@@ -12,6 +12,9 @@
   "global": [
     {
       "__resolveType": "htmx/sections/htmx.tsx"
+    },
+    {
+      "__resolveType": "site/sections/Cache/PageCache.tsx"
     }
   ],
   "routes": [
